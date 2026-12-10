@@ -91,8 +91,8 @@ export const PROJECTS: IProject[] = [
         thumbnail: '/projects/thumbnail/skyblockhub.jpg',
         longThumbnail: '/projects/long/skyblockhub.jpg',
         images: [
-            '/projects/images/skyblockhub-1.jpg',
             '/projects/images/skyblockhub-2.jpg',
+            '/projects/images/skyblockhub-1.jpg',
         ],
     },
     {
@@ -108,9 +108,14 @@ export const PROJECTS: IProject[] = [
     `,
         role: `Solo developer — Laravel / Vue architecture, realtime telemetry, and Docker packaging.`,
         techStack: ['Laravel', 'Vue 3', 'Docker'],
-        thumbnail: PLACEHOLDER_THUMB,
-        longThumbnail: PLACEHOLDER_LONG,
-        images: PLACEHOLDER_IMAGES,
+        thumbnail: '/projects/thumbnail/omniseerr.jpg',
+        longThumbnail: '/projects/long/omniseerr.jpg',
+        images: [
+            '/projects/images/omniseerr-1.jpg',
+            '/projects/images/omniseerr-2.jpg',
+            '/projects/images/omniseerr-3.jpg',
+            '/projects/images/omniseerr-4.png',
+        ],
     },
     {
         title: 'Erasmus Web',
@@ -119,10 +124,10 @@ export const PROJECTS: IProject[] = [
         sourceCode: 'https://github.com/Lokkisanek/SPST-Erasmus',
         year: 2025,
         description: `
-      Official Erasmus+ website for SPŠT Třebíč — program overview, student mobilities, news, and partner information.
-      Built as a Laravel / Blade application for the school’s international exchange programme.
+      Work in progress — Erasmus+ website being built for SPŠT Třebíč (school project).
+      Will cover program overview, student mobilities, news, and partner information as a Laravel / Blade app.
     `,
-        role: `Web developer — Laravel / Blade frontend and content structure for SPŠT Erasmus+.`,
+        role: `Web developer — school project for SPŠT; Laravel / Blade frontend and content structure (WIP).`,
         techStack: ['Laravel', 'Blade', 'PHP'],
         thumbnail: '/projects/thumbnail/erasmus.spst.cz_.png',
         longThumbnail: '/projects/long/erasmus.spst.cz_.png',

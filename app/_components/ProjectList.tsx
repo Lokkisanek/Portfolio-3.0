@@ -122,7 +122,7 @@ const ProjectList = () => {
                 <div className="group/projects relative" ref={containerRef}>
                     {showPreview && (
                         <div
-                            className="max-md:hidden absolute right-0 top-0 z-[1] pointer-events-none w-[200px] xl:w-[350px] aspect-[3/4] overflow-hidden opacity-0"
+                            className="max-md:hidden absolute right-0 top-0 z-[1] pointer-events-none w-[260px] xl:w-[420px] aspect-video overflow-hidden opacity-0"
                             ref={imageContainer}
                         >
                             {PROJECTS.filter(
@@ -131,10 +131,10 @@ const ProjectList = () => {
                                 <Image
                                     src={project.thumbnail}
                                     alt={project.title}
-                                    width={400}
-                                    height={500}
+                                    width={840}
+                                    height={473}
                                     className={cn(
-                                        'absolute inset-0 transition-all duration-500 w-full h-full object-cover',
+                                        'absolute inset-0 transition-all duration-500 w-full h-full object-cover object-center',
                                         {
                                             'opacity-0':
                                                 project.slug !==

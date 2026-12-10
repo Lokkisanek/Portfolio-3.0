@@ -118,10 +118,10 @@ const en: Dictionary = {
         },
         'erasmus-web': {
             description: `
-      Official Erasmus+ website for SPŠT Třebíč — program overview, student mobilities, news, and partner information.
-      Built as a Laravel / Blade application for the school’s international exchange programme.
+      Work in progress — Erasmus+ website being built for SPŠT Třebíč (school project).
+      Will cover program overview, student mobilities, news, and partner information as a Laravel / Blade app.
     `,
-            role: `Web developer — Laravel / Blade frontend and content structure for SPŠT Erasmus+.`,
+            role: `Web developer — school project for SPŠT; Laravel / Blade frontend and content structure (WIP).`,
         },
         'tda26-guunrs': {
             description: `
@@ -225,10 +225,10 @@ const cs: Dictionary = {
         },
         'erasmus-web': {
             description: `
-      Oficiální web Erasmus+ pro SPŠT Třebíč — přehled programu, mobility studentů, novinky a informace pro partnery.
-      Postaveno jako Laravel / Blade aplikace pro mezinárodní výměnný program školy.
+      Work in progress — web Erasmus+ připravovaný pro SPŠT Třebíč (školní projekt).
+      Bude obsahovat přehled programu, mobility studentů, novinky a informace pro partnery jako Laravel / Blade aplikace.
     `,
-            role: `Webový vývojář — Laravel / Blade frontend a struktura obsahu pro SPŠT Erasmus+.`,
+            role: `Webový vývojář — školní projekt pro SPŠT; Laravel / Blade frontend a struktura obsahu (WIP).`,
         },
         'tda26-guunrs': {
             description: `
