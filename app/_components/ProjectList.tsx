@@ -60,10 +60,14 @@ const ProjectList = () => {
                     });
                 }
 
+                // only show preview when the active project has a real photo
+                const hasPreview =
+                    imageContainer.current.dataset.hasPreview === 'true';
+
                 gsap.to(imageContainer.current, {
                     y: offsetTop - imageRect.height / 2,
                     duration: 1,
-                    opacity: 1,
+                    opacity: hasPreview ? 1 : 0,
                 });
             }) as any;
 
@@ -104,15 +108,29 @@ const ProjectList = () => {
 
         const project = PROJECTS.find((p) => p.slug === slug);
         if (!project || project.thumbnail === PLACEHOLDER_THUMB) {
+            setSelectedProject(null);
+            if (imageContainer.current) {
+                imageContainer.current.dataset.hasPreview = 'false';
+                gsap.to(imageContainer.current, {
+                    duration: 0.2,
+                    opacity: 0,
+                });
+            }
             return;
         }
 
         setSelectedProject(slug);
+        if (imageContainer.current) {
+            imageContainer.current.dataset.hasPreview = 'true';
+        }
     };
 
+    const projectsWithPhotos = PROJECTS.filter(
+        (p) => p.thumbnail !== PLACEHOLDER_THUMB,
+    );
     const previewProject = PROJECTS.find((p) => p.slug === selectedProject);
     const showPreview =
-        previewProject && previewProject.thumbnail !== PLACEHOLDER_THUMB;
+        !!previewProject && previewProject.thumbnail !== PLACEHOLDER_THUMB;
 
     return (
         <section className="pb-section" id="selected-projects">
@@ -120,14 +138,13 @@ const ProjectList = () => {
                 <SectionTitle title={t.selectedProjects} />
 
                 <div className="group/projects relative" ref={containerRef}>
-                    {showPreview && (
+                    {projectsWithPhotos.length > 0 && (
                         <div
                             className="max-md:hidden absolute right-0 top-0 z-[1] pointer-events-none w-[260px] xl:w-[420px] aspect-video overflow-hidden opacity-0"
                             ref={imageContainer}
+                            data-has-preview={showPreview ? 'true' : 'false'}
                         >
-                            {PROJECTS.filter(
-                                (p) => p.thumbnail !== PLACEHOLDER_THUMB,
-                            ).map((project) => (
+                            {projectsWithPhotos.map((project) => (
                                 <Image
                                     src={project.thumbnail}
                                     alt={project.title}

@@ -170,14 +170,16 @@ export const PROJECTS: IProject[] = [
     {
         title: 'Ženy Valeč',
         slug: 'zeny-valec',
+        liveUrl: 'https://test.matyas.online/',
         sourceCode: 'https://github.com/Lokkisanek',
         year: 2025,
         description: `
-      Website project for Ženy Valeč. Public GitHub README was not available at the time of writing —
-      description and repository link will be updated once the repo is shared.
+      Website for Klub žen Valeč (RoNo, z.s.) — a women’s club in Valeč u Hrotovic.
+      Presents the association, event calendar, photo gallery, and contact details for the chairwoman.
+      Built as a clear, local community site for meetings, trips, theatre visits, and village life.
     `,
-        role: `Web developer.`,
-        techStack: ['Web'],
+        role: `Web developer — design and frontend for the club’s public presentation.`,
+        techStack: ['HTML', 'CSS', 'JavaScript'],
         thumbnail: PLACEHOLDER_THUMB,
         longThumbnail: PLACEHOLDER_LONG,
         images: PLACEHOLDER_IMAGES,

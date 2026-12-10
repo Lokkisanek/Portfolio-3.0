@@ -143,10 +143,11 @@ const en: Dictionary = {
         },
         'zeny-valec': {
             description: `
-      Website project for Ženy Valeč. Public GitHub README was not available at the time of writing —
-      description and repository link will be updated once the repo is shared.
+      Website for Klub žen Valeč (RoNo, z.s.) — a women’s club in Valeč u Hrotovic.
+      Presents the association, event calendar, photo gallery, and contact details for the chairwoman.
+      Built as a clear, local community site for meetings, trips, theatre visits, and village life.
     `,
-            role: `Web developer.`,
+            role: `Web developer — design and frontend for the club’s public presentation.`,
         },
     },
 };
@@ -250,10 +251,11 @@ const cs: Dictionary = {
         },
         'zeny-valec': {
             description: `
-      Webový projekt pro Ženy Valeč. Veřejné GitHub README v době psaní nebylo k dispozici —
-      popis a odkaz na repozitář doplníme, jakmile bude repo sdílené.
+      Web Klubu žen Valeč (RoNo, z.s.) — spolek žen ve Valči u Hrotovic.
+      Představuje spolek, kalendář událostí, fotogalerii a kontakt na předsedkyni.
+      Přehledný komunitní web pro setkání, výlety, divadlo a život v obci.
     `,
-            role: `Webový vývojář.`,
+            role: `Webový vývojář — design a frontend veřejné prezentace klubu.`,
         },
     },
 };
