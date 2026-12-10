@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
+import { GENERAL_INFO, PROJECTS, SOCIAL_LINKS } from '@/lib/data';
 
 export const SITE_NAME = 'Matyas Odehnal';
 export const SITE_TITLE = 'Matyas Odehnal — Full-Stack Developer';
@@ -15,13 +15,18 @@ export const SITE_KEYWORDS = [
     'React developer',
     'Next.js developer',
     'PHP developer',
+    'Laravel developer',
+    'Home Assistant',
     'portfolio',
     'freelance web developer',
     'website development',
     'Lokkisanek',
+    'Dash Home Assistant',
+    'SkyblockHub',
 ];
 
-export const OG_IMAGE = '/projects/thumbnail/skyblockhub.app_.png';
+/** Prefer a real project screenshot that exists in /public */
+export const OG_IMAGE = '/projects/thumbnail/skyblockhub.jpg';
 
 export const siteMetadata: Metadata = {
     metadataBase: new URL(GENERAL_INFO.siteUrl),
@@ -31,6 +36,7 @@ export const siteMetadata: Metadata = {
     },
     description: SITE_DESCRIPTION,
     keywords: SITE_KEYWORDS,
+    applicationName: SITE_NAME,
     authors: [{ name: SITE_NAME, url: GENERAL_INFO.siteUrl }],
     creator: SITE_NAME,
     publisher: SITE_NAME,
@@ -42,14 +48,20 @@ export const siteMetadata: Metadata = {
             follow: true,
             'max-image-preview': 'large',
             'max-snippet': -1,
+            'max-video-preview': -1,
         },
     },
     alternates: {
         canonical: '/',
+        languages: {
+            en: '/',
+            'x-default': '/',
+        },
     },
     openGraph: {
         type: 'website',
         locale: 'en_US',
+        alternateLocale: ['cs_CZ'],
         url: GENERAL_INFO.siteUrl,
         siteName: SITE_NAME,
         title: SITE_TITLE,
@@ -71,6 +83,7 @@ export const siteMetadata: Metadata = {
     },
     category: 'technology',
     verification: {
+        // Matches public/googleb73ec97d9cf6ea95.html (Search Console HTML file method)
         google: 'googleb73ec97d9cf6ea95',
     },
 };
@@ -90,6 +103,10 @@ export function projectMetadata(project: {
     return {
         title,
         description,
+        robots: {
+            index: true,
+            follow: true,
+        },
         alternates: { canonical: `/projects/${project.slug}/` },
         openGraph: {
             type: 'article',
@@ -122,13 +139,14 @@ export function getJsonLd() {
                 url: GENERAL_INFO.siteUrl,
                 name: SITE_TITLE,
                 description: SITE_DESCRIPTION,
-                inLanguage: 'en',
+                inLanguage: ['en', 'cs'],
                 publisher: { '@id': `${GENERAL_INFO.siteUrl}/#person` },
             },
             {
                 '@type': 'Person',
                 '@id': `${GENERAL_INFO.siteUrl}/#person`,
                 name: SITE_NAME,
+                alternateName: ['Matyáš Odehnal', 'Lokkisanek'],
                 url: GENERAL_INFO.siteUrl,
                 email: GENERAL_INFO.email,
                 jobTitle: 'Full-Stack Developer',
@@ -138,7 +156,9 @@ export function getJsonLd() {
                     'Next.js',
                     'TypeScript',
                     'PHP',
+                    'Laravel',
                     'Smart Home',
+                    'Home Assistant',
                 ],
                 sameAs: SOCIAL_LINKS.map((link) => link.url),
                 address: {
@@ -155,6 +175,19 @@ export function getJsonLd() {
                 description: SITE_DESCRIPTION,
                 mainEntity: { '@id': `${GENERAL_INFO.siteUrl}/#person` },
                 isPartOf: { '@id': `${GENERAL_INFO.siteUrl}/#website` },
+            },
+            {
+                '@type': 'ItemList',
+                '@id': `${GENERAL_INFO.siteUrl}/#projects`,
+                name: 'Selected projects',
+                numberOfItems: PROJECTS.length,
+                itemListElement: PROJECTS.map((project, index) => ({
+                    '@type': 'ListItem',
+                    position: index + 1,
+                    name: project.title,
+                    url: `${GENERAL_INFO.siteUrl}/projects/${project.slug}/`,
+                    description: project.description.trim().replace(/\s+/g, ' '),
+                })),
             },
         ],
     };

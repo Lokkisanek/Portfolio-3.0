@@ -5,10 +5,13 @@ export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
     return {
-        rules: {
-            userAgent: '*',
-            allow: '/',
-        },
+        rules: [
+            {
+                userAgent: '*',
+                allow: '/',
+            },
+        ],
         sitemap: `${GENERAL_INFO.siteUrl}/sitemap.xml`,
+        host: GENERAL_INFO.siteUrl,
     };
 }
