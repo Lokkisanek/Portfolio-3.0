@@ -83,8 +83,8 @@ export const siteMetadata: Metadata = {
     },
     category: 'technology',
     verification: {
-        // Matches public/googleb73ec97d9cf6ea95.html (Search Console HTML file method)
-        google: 'googleb73ec97d9cf6ea95',
+        // Matches public/google5eaf52650f939b3b.html (Search Console HTML file / meta)
+        google: 'google5eaf52650f939b3b',
     },
 };
 
