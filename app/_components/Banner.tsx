@@ -1,18 +1,24 @@
 'use client';
 import ArrowAnimation from '@/components/ArrowAnimation';
 import Button from '@/components/Button';
-import { GENERAL_INFO } from '@/lib/data';
+import { useI18n } from '@/lib/i18n';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
+import { useLenis } from 'lenis/react';
 import React from 'react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const Banner = () => {
     const containerRef = React.useRef<HTMLDivElement>(null);
+    const lenis = useLenis();
+    const { t } = useI18n();
 
-    // move the content a little up on scroll
+    const scrollToContact = () => {
+        lenis?.scrollTo('#contact', { duration: 1.4 });
+    };
+
     useGSAP(
         () => {
             const tl = gsap.timeline({
@@ -42,28 +48,30 @@ const Banner = () => {
             >
                 <div className="max-md:grow max-md:flex flex-col justify-center items-start max-w-[544px]">
                     <h1 className="banner-title slide-up-and-fade leading-[.95] text-6xl sm:text-[80px] font-anton">
-                        <span className="text-primary">FULL STACK</span>
-                        <br /> <span className="ml-4">DEVELOPER</span>
+                        <span className="text-primary">{t.heroTitleTop}</span>
+                        <br />{' '}
+                        <span className="ml-4">{t.heroTitleBottom}</span>
                     </h1>
                     <p className="banner-description slide-up-and-fade mt-6 text-lg text-muted-foreground">
-                        Hi! I&apos;m{' '}
-                        <span className="font-medium text-foreground">Matyas</span>.
-                        I build fast, maintainable websites and web apps for clients and my
-                        own projects — from idea to production.
+                        {t.heroIntroBefore}{' '}
+                        <span className="font-medium text-foreground">
+                            Matyas
+                        </span>
+                        . {t.heroIntroAfter}
                     </p>
                     <Button
-                        as="link"
-                        href={`mailto:${GENERAL_INFO.email}?subject=${encodeURIComponent(GENERAL_INFO.emailSubject)}`}
+                        as="button"
+                        onClick={scrollToContact}
                         variant="primary"
                         className="mt-9 banner-button slide-up-and-fade"
                     >
-                        Let&apos;s Talk
+                        {t.letsTalk}
                     </Button>
 
                     <div className="flex items-center gap-2 mt-3">
                         <span className="size-3 rounded-full bg-white"></span>
                         <span className="text-sm text-muted-foreground">
-                            Accepting new projects
+                            {t.acceptingProjects}
                         </span>
                     </div>
                 </div>
@@ -74,7 +82,7 @@ const Banner = () => {
                             3+
                         </h5>
                         <p className="text-muted-foreground">
-                            Years of Experience
+                            {t.yearsExperience}
                         </p>
                     </div>
                     <div className="slide-up-and-fade">
@@ -82,14 +90,16 @@ const Banner = () => {
                             19+
                         </h5>
                         <p className="text-muted-foreground">
-                            Completed Projects
+                            {t.completedProjects}
                         </p>
                     </div>
                     <div className="slide-up-and-fade">
                         <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
                             5K+
                         </h5>
-                        <p className="text-muted-foreground">Hours in VS Code</p>
+                        <p className="text-muted-foreground">
+                            {t.hoursInVsCode}
+                        </p>
                     </div>
                 </div>
             </div>

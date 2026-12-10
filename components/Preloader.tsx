@@ -5,6 +5,8 @@ import React, { useRef } from 'react';
 
 gsap.registerPlugin(useGSAP);
 
+const NAME = 'Matyas Odehnal';
+
 const Preloader = () => {
     const preloaderRef = useRef<HTMLDivElement>(null);
 
@@ -18,7 +20,7 @@ const Preloader = () => {
 
             tl.to('.name-text span', {
                 y: 0,
-                stagger: 0.05,
+                stagger: 0.04,
                 duration: 0.2,
             });
 
@@ -53,15 +55,15 @@ const Preloader = () => {
             <div className="preloader-item h-full w-[10%] bg-black"></div>
             <div className="preloader-item h-full w-[10%] bg-black"></div>
 
-            <p className="name-text flex text-[20vw] lg:text-[200px] font-anton text-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none overflow-hidden">
-                <span className="inline-block translate-y-full">L</span>
-                <span className="inline-block translate-y-full">o</span>
-                <span className="inline-block translate-y-full">k</span>
-                <span className="inline-block translate-y-full">k</span>
-                <span className="inline-block translate-y-full">i</span>
-                <span className="inline-block translate-y-full">s</span>
-                <span className="inline-block translate-y-full">a</span>
-                <span className="inline-block translate-y-full">n</span>
+            <p className="name-text flex text-[10vw] lg:text-[96px] font-anton text-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none overflow-hidden whitespace-nowrap">
+                {NAME.split('').map((char, index) => (
+                    <span
+                        key={`${char}-${index}`}
+                        className="inline-block translate-y-full"
+                    >
+                        {char === ' ' ? '\u00A0' : char}
+                    </span>
+                ))}
             </p>
         </div>
     );

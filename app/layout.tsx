@@ -10,29 +10,26 @@ import ParticleBackground from '@/components/ParticleBackground';
 import Navbar from '@/components/Navbar';
 import CustomCursor from '@/components/CustomCursor';
 import Preloader from '../components/Preloader';
+import JsonLd from '@/components/JsonLd';
 import StickyEmail from './_components/StickyEmail';
-import { GENERAL_INFO } from '@/lib/data';
+import { LanguageProvider } from '@/lib/i18n';
+import { siteMetadata } from '@/lib/seo';
 
 const antonFont = Anton({
     weight: '400',
     style: 'normal',
-    subsets: ['latin'],
+    subsets: ['latin', 'latin-ext'],
     variable: '--font-anton',
 });
 
 const robotoFlex = Roboto_Flex({
     weight: ['100', '400', '500', '600', '700', '800'],
     style: 'normal',
-    subsets: ['latin'],
+    subsets: ['latin', 'latin-ext'],
     variable: '--font-roboto-flex',
 });
 
-export const metadata: Metadata = {
-    title: 'Matyas Odehnal — Full-Stack Developer',
-    description:
-        'Portfolio of Matyas Odehnal — full-stack developer from Czech Republic. Websites, web apps, smart home & hardware.',
-    metadataBase: new URL(GENERAL_INFO.siteUrl),
-};
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
     children,
@@ -44,23 +41,26 @@ export default function RootLayout({
             <body
                 className={`${antonFont.variable} ${robotoFlex.variable} antialiased`}
             >
-                <ReactLenis
-                    root
-                    options={{
-                        lerp: 0.1,
-                        duration: 1.4,
-                    }}
-                >
-                    <Navbar />
-                    <main>{children}</main>
-                    <Footer />
+                <JsonLd />
+                <LanguageProvider>
+                    <ReactLenis
+                        root
+                        options={{
+                            lerp: 0.1,
+                            duration: 1.4,
+                        }}
+                    >
+                        <Navbar />
+                        <main>{children}</main>
+                        <Footer />
 
-                    <CustomCursor />
-                    <Preloader />
-                    <ScrollProgressIndicator />
-                    <ParticleBackground />
-                    <StickyEmail />
-                </ReactLenis>
+                        <CustomCursor />
+                        <Preloader />
+                        <ScrollProgressIndicator />
+                        <ParticleBackground />
+                        <StickyEmail />
+                    </ReactLenis>
+                </LanguageProvider>
             </body>
         </html>
     );

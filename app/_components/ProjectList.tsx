@@ -1,6 +1,7 @@
 'use client';
 import SectionTitle from '@/components/SectionTitle';
 import { PLACEHOLDER_THUMB, PROJECTS } from '@/lib/data';
+import { useI18n } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -16,6 +17,7 @@ const ProjectList = () => {
     const projectListRef = useRef<HTMLDivElement>(null);
     const imageContainer = useRef<HTMLDivElement>(null);
     const imageRef = useRef<HTMLImageElement>(null);
+    const { t } = useI18n();
     const [selectedProject, setSelectedProject] = useState<string | null>(
         PROJECTS[0].slug,
     );
@@ -115,7 +117,7 @@ const ProjectList = () => {
     return (
         <section className="pb-section" id="selected-projects">
             <div className="container">
-                <SectionTitle title="SELECTED PROJECTS" />
+                <SectionTitle title={t.selectedProjects} />
 
                 <div className="group/projects relative" ref={containerRef}>
                     {showPreview && (

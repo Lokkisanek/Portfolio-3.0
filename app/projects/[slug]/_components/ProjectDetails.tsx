@@ -2,6 +2,7 @@
 import parse from 'html-react-parser';
 import ArrowAnimation from '@/components/ArrowAnimation';
 import TransitionLink from '@/components/TransitionLink';
+import { useI18n } from '@/lib/i18n';
 import { IProject } from '@/types';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -17,6 +18,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const ProjectDetails = ({ project }: Props) => {
     const containerRef = useRef<HTMLDivElement>(null);
+    const { t } = useI18n();
+    const localized = t.projects[project.slug];
+    const description = localized?.description ?? project.description;
+    const role = localized?.role ?? project.role;
 
     useGSAP(
         () => {
@@ -93,7 +98,7 @@ const ProjectDetails = ({ project }: Props) => {
                     className="mb-16 inline-flex gap-2 items-center group h-12"
                 >
                     <ArrowLeft className="group-hover:-translate-x-1 group-hover:text-primary transition-all duration-300" />
-                    Back
+                    {t.back}
                 </TransitionLink>
 
                 <div
@@ -135,14 +140,14 @@ const ProjectDetails = ({ project }: Props) => {
                         <div className="max-w-[635px] space-y-7 pb-20 mx-auto">
                             <div className="fade-in-later">
                                 <p className="text-muted-foreground font-anton mb-3">
-                                    Year
+                                    {t.year}
                                 </p>
 
                                 <div className="text-lg">{project.year}</div>
                             </div>
                             <div className="fade-in-later">
                                 <p className="text-muted-foreground font-anton mb-3">
-                                    Tech & Technique
+                                    {t.techTechnique}
                                 </p>
 
                                 <div className="text-lg">
@@ -151,22 +156,20 @@ const ProjectDetails = ({ project }: Props) => {
                             </div>
                             <div className="fade-in-later">
                                 <p className="text-muted-foreground font-anton mb-3">
-                                    Description
+                                    {t.description}
                                 </p>
 
                                 <div className="text-lg prose-xl markdown-text">
-                                    {parse(project.description)}
+                                    {parse(description)}
                                 </div>
                             </div>
-                            {project.role && (
+                            {role && (
                                 <div className="fade-in-later">
                                     <p className="text-muted-foreground font-anton mb-3">
-                                        My Role
+                                        {t.myRole}
                                     </p>
 
-                                    <div className="text-lg">
-                                        {parse(project.role)}
-                                    </div>
+                                    <div className="text-lg">{parse(role)}</div>
                                 </div>
                             )}
                         </div>

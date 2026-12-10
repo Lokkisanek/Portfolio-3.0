@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MoveUpRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
+import { useI18n } from '@/lib/i18n';
 
 const COLORS = [
     'bg-yellow-500 text-black',
@@ -12,57 +13,56 @@ const COLORS = [
     'bg-indigo-500 text-white',
 ];
 
-const MENU_LINKS = [
-    {
-        name: 'Home',
-        url: '/',
-    },
-    {
-        name: 'About Me',
-        url: '/#about-me',
-    },
-    {
-        name: 'Stack',
-        url: '/#my-stack',
-    },
-    {
-        name: 'Projects',
-        url: '/#selected-projects',
-    },
-];
-
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const router = useRouter();
+    const { t, toggleLocale } = useI18n();
+
+    const menuLinks = [
+        { name: t.menuHome, url: '/' },
+        { name: t.menuAbout, url: '/#about-me' },
+        { name: t.menuStack, url: '/#my-stack' },
+        { name: t.menuProjects, url: '/#selected-projects' },
+    ];
 
     return (
         <>
             <div className="sticky top-0 z-[4]">
-                <button
-                    className={cn(
-                        'group size-12 absolute top-5 right-5 md:right-10 z-[2]',
-                    )}
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                >
-                    <span
-                        className={cn(
-                            'inline-block w-3/5 h-0.5 bg-foreground rounded-full absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 -translate-y-[5px] ',
-                            {
-                                'rotate-45 -translate-y-1/2': isMenuOpen,
-                                'md:group-hover:rotate-12': !isMenuOpen,
-                            },
-                        )}
-                    ></span>
-                    <span
-                        className={cn(
-                            'inline-block w-3/5 h-0.5 bg-foreground rounded-full absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 translate-y-[5px] ',
-                            {
-                                '-rotate-45 -translate-y-1/2': isMenuOpen,
-                                'md:group-hover:-rotate-12': !isMenuOpen,
-                            },
-                        )}
-                    ></span>
-                </button>
+                <div className="absolute top-8 right-5 md:top-10 md:right-10 z-[2] flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={toggleLocale}
+                        aria-label={t.langAria}
+                        className="h-14 min-w-14 px-4 text-xl font-anton tracking-widest text-foreground hover:text-primary transition-colors"
+                    >
+                        {t.langShort}
+                    </button>
+                    <button
+                        type="button"
+                        className="group relative size-14"
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                    >
+                        <span
+                            className={cn(
+                                'inline-block w-3/5 h-0.5 bg-foreground rounded-full absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 -translate-y-[5px] ',
+                                {
+                                    'rotate-45 -translate-y-1/2': isMenuOpen,
+                                    'md:group-hover:rotate-12': !isMenuOpen,
+                                },
+                            )}
+                        ></span>
+                        <span
+                            className={cn(
+                                'inline-block w-3/5 h-0.5 bg-foreground rounded-full absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 translate-y-[5px] ',
+                                {
+                                    '-rotate-45 -translate-y-1/2': isMenuOpen,
+                                    'md:group-hover:-rotate-12': !isMenuOpen,
+                                },
+                            )}
+                        ></span>
+                    </button>
+                </div>
             </div>
 
             <div
@@ -95,7 +95,7 @@ const Navbar = () => {
                     <div className="flex gap-10 lg:justify-between max-lg:flex-col w-full">
                         <div className="max-lg:order-2">
                             <p className="text-muted-foreground mb-5 md:mb-8">
-                                SOCIAL
+                                {t.social}
                             </p>
                             <ul className="space-y-3">
                                 {SOCIAL_LINKS.map((link) => (
@@ -114,10 +114,10 @@ const Navbar = () => {
                         </div>
                         <div className="">
                             <p className="text-muted-foreground mb-5 md:mb-8">
-                                MENU
+                                {t.menu}
                             </p>
                             <ul className="space-y-3">
-                                {MENU_LINKS.map((link, idx) => (
+                                {menuLinks.map((link, idx) => (
                                     <li key={link.name}>
                                         <button
                                             onClick={() => {
@@ -147,7 +147,7 @@ const Navbar = () => {
                 </div>
 
                 <div className="w-full max-w-[300px] mx-8 sm:mx-auto">
-                    <p className="text-muted-foreground mb-4">GET IN TOUCH</p>
+                    <p className="text-muted-foreground mb-4">{t.getInTouch}</p>
                     <a href={`mailto:${GENERAL_INFO.email}`}>
                         {GENERAL_INFO.email}
                     </a>

@@ -53,88 +53,119 @@ const PLACEHOLDER_IMAGES = [
 
 export const PROJECTS: IProject[] = [
     {
-        title: 'Project Union',
-        slug: 'project-union',
-        liveUrl: 'https://project-union.duckdns.org/',
-        year: 2025,
+        title: 'Dash',
+        slug: 'dash',
+        liveUrl: 'https://dash.matyas.online/',
+        sourceCode: 'https://github.com/Lokkisanek/Dash',
+        year: 2026,
         description: `
-      Portal for graduation and student projects — browse, rate, and showcase work across schools.
-      Built as a full web app with authentication, project listings, categories, and school collaboration.
+      Open-source iOS-style wall and guest dashboard for Home Assistant, installable as a PWA.
+      Includes a HACS custom integration, a sidebar config panel with live phone preview, Control-Center tiles,
+      media players, StandBy mode, optional Videotéka (Radarr / Sonarr / TMDB), and guest passes with QR codes
+      that unlock only selected rooms — without giving guests a Home Assistant account.
+      Hosted demo at dash.matyas.online; also self-hostable with Docker.
     `,
-        role: `
-      Full-stack developer — architecture, frontend, backend integration, and deployment.
-    `,
-        techStack: ['React', 'Node.js', 'Web app'],
-        thumbnail: '/projects/thumbnail/project-union.duckdns.org_.png',
-        longThumbnail: '/projects/long/project-union.duckdns.org_.png',
-        images: ['/projects/images/project-union.duckdns.org_.png'],
+        role: `Solo developer — product, Vue 3 PWA, Home Assistant integration, HACS packaging, docs, and CI.`,
+        techStack: ['Vue 3', 'Home Assistant', 'PWA'],
+        thumbnail: PLACEHOLDER_THUMB,
+        longThumbnail: PLACEHOLDER_LONG,
+        images: PLACEHOLDER_IMAGES,
     },
     {
         title: 'SkyblockHub',
         slug: 'skyblockhub',
         liveUrl: 'https://skyblockhub.app/',
-        year: 2024,
+        sourceCode: 'https://github.com/Lokkisanek/SkyblockHub.app',
+        year: 2026,
         description: `
-      Tools and intelligence for the Hypixel SkyBlock community — bazaar data, helpers, and a focused web experience.
+      Modern fan-made web app for Hypixel SkyBlock — bazaar prices and trends, player profile stats,
+      community leaderboards, NPC and crafting flips, BIN sniper alerts, dungeon party finder, and a signed-in portfolio.
+      Built to replace juggling many external tools with one fast Laravel + Vue interface using the Hypixel public API.
     `,
-        role: `Solo developer — product, PHP backend, and frontend.`,
-        techStack: ['PHP', 'JavaScript', 'Community'],
+        role: `Solo developer — product, Laravel backend, Vue / Inertia frontend, and realtime features.`,
+        techStack: ['Laravel', 'Vue 3', 'Inertia'],
         thumbnail: '/projects/thumbnail/skyblockhub.app_.png',
         longThumbnail: '/projects/long/skyblockhub.app_.png',
         images: ['/projects/images/skyblockhub.app_.png'],
     },
     {
+        title: 'Omniseerr',
+        slug: 'omniseerr',
+        sourceCode: 'https://github.com/Lokkisanek/Omniseerr',
+        year: 2026,
+        description: `
+      Self-hosted media request desk with interactive Radarr release selection and live qBittorrent telemetry.
+      Setup wizard stores encrypted API credentials in SQLite; Discover browses TMDB with library badges;
+      Interactive Grab uses Prowlarr indexers for manual release picks; Activity dock merges Arr queue and torrent stats
+      over Laravel Reverb while clients are connected. Ships as a single Docker image (Nginx + PHP-FPM + Supervisor).
+    `,
+        role: `Solo developer — Laravel / Vue architecture, realtime telemetry, and Docker packaging.`,
+        techStack: ['Laravel', 'Vue 3', 'Docker'],
+        thumbnail: PLACEHOLDER_THUMB,
+        longThumbnail: PLACEHOLDER_LONG,
+        images: PLACEHOLDER_IMAGES,
+    },
+    {
         title: 'Erasmus Web',
         slug: 'erasmus-web',
         liveUrl: 'https://erasmus.spst.cz/',
+        sourceCode: 'https://github.com/Lokkisanek/SPST-Erasmus',
         year: 2025,
         description: `
-      School website for Erasmus+ at SPŠT Třebíč — program info, mobilities, news, and a clear layout for students and partners.
+      Official Erasmus+ website for SPŠT Třebíč — program overview, student mobilities, news, and partner information.
+      Built as a Laravel / Blade application for the school’s international exchange programme.
     `,
-        role: `Web developer — design, frontend, and content structure.`,
-        techStack: ['HTML', 'CSS', 'JavaScript'],
+        role: `Web developer — Laravel / Blade frontend and content structure for SPŠT Erasmus+.`,
+        techStack: ['Laravel', 'Blade', 'PHP'],
         thumbnail: '/projects/thumbnail/erasmus.spst.cz_.png',
         longThumbnail: '/projects/long/erasmus.spst.cz_.png',
         images: ['/projects/images/erasmus.spst.cz_.png'],
     },
     {
-        title: 'SpinPot',
-        slug: 'spinpot',
-        sourceCode: 'https://github.com/Lokkisanek/SpinPot',
-        year: 2024,
+        title: 'TdA26 Guunrs',
+        slug: 'tda26-guunrs',
+        sourceCode: 'https://github.com/Lokkisanek/TdA26-guunrs',
+        year: 2025,
         description: `
-      Browser-based arcade game inspired by Clover Pit — fast rounds built with vanilla HTML, CSS, and JavaScript.
+      Think different Academy course platform for Tour de App 2026 (team guunrs).
+      Public side: home, searchable course list, course detail with materials and interactive quizzes with instant scoring.
+      Lecturer dashboard: session auth, CRUD for courses, materials (files / links), quizzes with multiple question types,
+      and quiz results overview. SQLite via better-sqlite3, Dockerized, deployable to Tour de Cloud.
     `,
-        role: `Solo developer — game design, UI, and logic.`,
-        techStack: ['HTML', 'CSS', 'JavaScript'],
+        role: `Project manager & main developer (team guunrs) — architecture, Express API, EJS views, and deployment.`,
+        techStack: ['Node.js', 'Express', 'EJS'],
         thumbnail: PLACEHOLDER_THUMB,
         longThumbnail: PLACEHOLDER_LONG,
         images: PLACEHOLDER_IMAGES,
     },
     {
-        title: 'End The Game',
-        slug: 'end-the-game',
-        sourceCode: 'https://github.com/Lokkisanek/End-The-Game',
-        year: 2024,
+        title: 'IT Servis Třebíč',
+        slug: 'itservistrebic',
+        sourceCode: 'https://github.com/Lokkisanek/itservistrebic',
+        year: 2026,
         description: `
-      Interactive browser game with custom gameplay, UI, and JavaScript-driven logic.
+      Full website and admin for an IT service shop in Třebíč — iPhone / PC repairs, software, reservations, and stock.
+      Public pricing and booking (slots, delivery / map, pay on site); admin for orders, price list, repair content,
+      appointments, inventory, and accounting. Stock at zero delays reservations; SEO includes LocalBusiness JSON-LD,
+      robots.txt, and a large sitemap of iPhone models and repairs. Express + JSON file store, session auth, helmet, rate limits.
     `,
-        role: `Solo developer.`,
-        techStack: ['JavaScript', 'Game', 'Web'],
+        role: `Solo developer — Express app, public site, admin panel, reservations, inventory, and SEO.`,
+        techStack: ['Node.js', 'Express', 'JavaScript'],
         thumbnail: PLACEHOLDER_THUMB,
         longThumbnail: PLACEHOLDER_LONG,
         images: PLACEHOLDER_IMAGES,
     },
     {
-        title: 'Hypixel Bazaar',
-        slug: 'hypixel-bazaar',
-        sourceCode: 'https://github.com/Lokkisanek/Hypixel-bazaar',
-        year: 2023,
+        title: 'Ženy Valeč',
+        slug: 'zeny-valec',
+        sourceCode: 'https://github.com/Lokkisanek',
+        year: 2025,
         description: `
-      Bazaar price tracker for Hypixel SkyBlock with a lightweight front end and live market data.
+      Website project for Ženy Valeč. Public GitHub README was not available at the time of writing —
+      description and repository link will be updated once the repo is shared.
     `,
-        role: `Solo developer.`,
-        techStack: ['HTML', 'JavaScript', 'Hypixel'],
+        role: `Web developer.`,
+        techStack: ['Web'],
         thumbnail: PLACEHOLDER_THUMB,
         longThumbnail: PLACEHOLDER_LONG,
         images: PLACEHOLDER_IMAGES,

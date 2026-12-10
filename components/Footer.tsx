@@ -1,10 +1,15 @@
+'use client';
+
 import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
+import { useI18n } from '@/lib/i18n';
 
 const Footer = () => {
+    const { t } = useI18n();
+
     return (
         <footer className="text-center pb-5" id="contact">
             <div className="container">
-                <p className="text-lg">Have a project in mind?</p>
+                <p className="text-lg">{t.haveProject}</p>
                 <a
                     href={`mailto:${GENERAL_INFO.email}`}
                     className="text-3xl sm:text-4xl font-anton inline-block mt-5 mb-8 hover:underline"
@@ -29,7 +34,7 @@ const Footer = () => {
 
                 <div>
                     <p className="leading-none text-muted-foreground">
-                        Design &amp; built by Matyas Odehnal
+                        {t.designBuilt}
                     </p>
                     <a
                         href={GENERAL_INFO.siteUrl}
@@ -38,7 +43,7 @@ const Footer = () => {
                         {GENERAL_INFO.siteUrl.replace('https://', '')}
                     </a>
                     <p className="mt-4 text-[10px] leading-tight text-muted-foreground/40">
-                        Fork credit:{' '}
+                        {t.forkCredit}{' '}
                         <a
                             href="https://www.tajmirul.site/"
                             target="_blank"

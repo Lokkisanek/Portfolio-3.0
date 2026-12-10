@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import ProjectDetails from './_components/ProjectDetails';
 import { PROJECTS } from '@/lib/data';
-import { Metadata } from 'next';
+import { projectMetadata } from '@/lib/seo';
 
 export const generateStaticParams = async () => {
     return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -15,12 +15,9 @@ export const generateMetadata = async ({
     const { slug } = await params;
     const project = PROJECTS.find((project) => project.slug === slug);
 
-    return {
-        title: `${project?.title} - ${project?.techStack
-            .slice(0, 3)
-            .join(', ')}`,
-        description: project?.description,
-    } as Metadata;
+    if (!project) return {};
+
+    return projectMetadata(project);
 };
 
 const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
