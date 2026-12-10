@@ -67,9 +67,13 @@ const ProjectDetails = ({ project }: Props) => {
         { scope: containerRef },
     );
 
-    // parallax effect on images
+    const naturalImages = project.slug === 'dash';
+
+    // parallax effect on images (original cover format)
     useGSAP(
         () => {
+            if (naturalImages) return;
+
             gsap.utils
                 .toArray<HTMLDivElement>('#images > div')
                 .forEach((imageDiv, i) => {
@@ -81,12 +85,11 @@ const ProjectDetails = ({ project }: Props) => {
                             start: () => (i ? 'top bottom' : 'top 50%'),
                             end: 'bottom top',
                             scrub: true,
-                            // invalidateOnRefresh: true, // to make it responsive
                         },
                     });
                 });
         },
-        { scope: containerRef },
+        { scope: containerRef, dependencies: [naturalImages] },
     );
 
     return (
@@ -179,29 +182,52 @@ const ProjectDetails = ({ project }: Props) => {
                 </div>
 
                 <div
-                    className="fade-in-later relative flex flex-col gap-2 max-w-[800px] mx-auto"
+                    className={`fade-in-later relative flex flex-col max-w-[800px] mx-auto ${naturalImages ? 'gap-6' : 'gap-2'}`}
                     id="images"
                 >
-                    {project.images.map((image) => (
-                        <div
-                            key={image}
-                            className="group relative w-full aspect-[750/400] bg-background-light"
-                            style={{
-                                backgroundImage: `url(${image})`,
-                                backgroundSize: 'cover',
-                                backgroundPosition: 'center 50%',
-                                backgroundRepeat: 'no-repeat',
-                            }}
-                        >
-                            <a
-                                href={image}
-                                target="_blank"
-                                className="absolute top-4 right-4 bg-background/70 text-foreground size-12 inline-flex justify-center items-center transition-all opacity-0 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+                    {project.images.map((image) =>
+                        naturalImages ? (
+                            <div
+                                key={image}
+                                className="group relative w-full overflow-hidden bg-background-light"
                             >
-                                <ExternalLink />
-                            </a>
-                        </div>
-                    ))}
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={image}
+                                    alt={`${project.title} screenshot`}
+                                    className="block w-full h-auto object-contain"
+                                />
+                                <a
+                                    href={image}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    className="absolute top-4 right-4 bg-background/70 text-foreground size-12 inline-flex justify-center items-center transition-all opacity-0 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+                                >
+                                    <ExternalLink />
+                                </a>
+                            </div>
+                        ) : (
+                            <div
+                                key={image}
+                                className="group relative w-full aspect-[750/400] bg-background-light"
+                                style={{
+                                    backgroundImage: `url(${image})`,
+                                    backgroundSize: 'cover',
+                                    backgroundPosition: 'center 50%',
+                                    backgroundRepeat: 'no-repeat',
+                                }}
+                            >
+                                <a
+                                    href={image}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    className="absolute top-4 right-4 bg-background/70 text-foreground size-12 inline-flex justify-center items-center transition-all opacity-0 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+                                >
+                                    <ExternalLink />
+                                </a>
+                            </div>
+                        ),
+                    )}
                 </div>
             </div>
         </section>

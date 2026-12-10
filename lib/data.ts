@@ -67,9 +67,13 @@ export const PROJECTS: IProject[] = [
     `,
         role: `Solo developer — product, Vue 3 PWA, Home Assistant integration, HACS packaging, docs, and CI.`,
         techStack: ['Vue 3', 'Home Assistant', 'PWA'],
-        thumbnail: PLACEHOLDER_THUMB,
-        longThumbnail: PLACEHOLDER_LONG,
-        images: PLACEHOLDER_IMAGES,
+        thumbnail: '/projects/thumbnail/dash.png',
+        longThumbnail: '/projects/long/dash.png',
+        images: [
+            '/projects/images/dash-3.png',
+            '/projects/images/dash-1.png',
+            '/projects/images/dash-2.png',
+        ],
     },
     {
         title: 'SkyblockHub',
@@ -84,9 +88,12 @@ export const PROJECTS: IProject[] = [
     `,
         role: `Solo developer — product, Laravel backend, Vue / Inertia frontend, and realtime features.`,
         techStack: ['Laravel', 'Vue 3', 'Inertia'],
-        thumbnail: '/projects/thumbnail/skyblockhub.app_.png',
-        longThumbnail: '/projects/long/skyblockhub.app_.png',
-        images: ['/projects/images/skyblockhub.app_.png'],
+        thumbnail: '/projects/thumbnail/skyblockhub.jpg',
+        longThumbnail: '/projects/long/skyblockhub.jpg',
+        images: [
+            '/projects/images/skyblockhub-1.jpg',
+            '/projects/images/skyblockhub-2.jpg',
+        ],
     },
     {
         title: 'Omniseerr',
