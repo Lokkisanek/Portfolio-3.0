@@ -99,6 +99,15 @@ const en: Dictionary = {
     `,
             role: `Solo developer — product, Vue 3 PWA, Home Assistant integration, HACS packaging, docs, and CI.`,
         },
+        hamstr: {
+            description: `
+      Self-hosted backup for your whole home — phones, computers and Home Assistant —
+      with AI-powered photo search and a community plugin ecosystem.
+      One server for every device (iOS, Android, Windows, macOS, Linux, HA), Docker-ready,
+      local AI indexing, and restore as a first-class feature. Early development (v0.1).
+    `,
+            role: `Solo developer — product vision, Go server, Svelte web UI, desktop agent, and docs.`,
+        },
         skyblockhub: {
             description: `
       Modern fan-made web app for Hypixel SkyBlock — bazaar prices and trends, player profile stats,
@@ -206,6 +215,15 @@ const cs: Dictionary = {
       Hostované demo na dash.matyas.online; lze i self-hostovat přes Docker.
     `,
             role: `Samostatný vývojář — produkt, Vue 3 PWA, Home Assistant integrace, HACS, dokumentace a CI.`,
+        },
+        hamstr: {
+            description: `
+      Self-hosted zálohování pro celou domácnost — telefony, počítače a Home Assistant —
+      s AI vyhledáváním fotek a ekosystémem komunitních pluginů.
+      Jeden server pro všechna zařízení (iOS, Android, Windows, macOS, Linux, HA), Docker,
+      lokální AI indexace a restore jako první třída. Raný vývoj (v0.1).
+    `,
+            role: `Samostatný vývojář — vize produktu, Go server, Svelte web UI, desktop agent a dokumentace.`,
         },
         skyblockhub: {
             description: `

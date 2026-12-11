@@ -76,6 +76,28 @@ export const PROJECTS: IProject[] = [
         ],
     },
     {
+        title: 'Hamstr',
+        slug: 'hamstr',
+        liveUrl: 'https://hamstr.matyas.online/',
+        sourceCode: 'https://github.com/Lokkisanek/hamstr',
+        year: 2026,
+        description: `
+      Self-hosted backup for your whole home — phones, computers and Home Assistant —
+      with AI-powered photo search and a community plugin ecosystem.
+      One server for every device (iOS, Android, Windows, macOS, Linux, HA), Docker-ready,
+      local AI indexing, and restore as a first-class feature. Early development (v0.1).
+    `,
+        role: `Solo developer — product vision, Go server, Svelte web UI, desktop agent, and docs.`,
+        techStack: ['Go', 'Svelte', 'Docker'],
+        thumbnail: '/projects/thumbnail/hamstr.png',
+        longThumbnail: '/projects/long/hamstr.png',
+        images: [
+            '/projects/images/hamstr-1.png',
+            '/projects/images/hamstr-2.png',
+            '/projects/images/hamstr-3.png',
+        ],
+    },
+    {
         title: 'SkyblockHub',
         slug: 'skyblockhub',
         liveUrl: 'https://skyblockhub.app/',
